@@ -18,17 +18,19 @@ using namespace std;
 class Solution {
 public:
     vector<int> res;
-    int base, count, max_count;
+    int base = 0;
+    int count = 0;
+    int max_count = 0;
     void update(int x)
     {
-        if (x == base)
-        {
-            count++;
-        }
-        else
+        if (count == 0 || x != base)
         {
             base = x;
             count = 1;
+        }
+        else
+        {
+            count++;
         }
         if (count == max_count)
         {
@@ -55,6 +57,9 @@ public:
     }
 
     vector<int> findMode(TreeNode* root) {
+        res.clear();
+        count = 0;
+        max_count = 0;
         dfs(root);
         return res;
     }
