@@ -62,6 +62,15 @@ if(BUILD_TESTING)
         add_test(NAME common-prefix-${case} COMMAND test_longest_common_prefix ${case})
     endforeach()
 
+    add_executable(test_remove_outer_parentheses
+        1021-removeOuterParentheses.c tests/test_remove_outer_parentheses.c)
+    target_compile_definitions(test_remove_outer_parentheses PRIVATE LEETCODE_NO_DEMO)
+    target_link_libraries(test_remove_outer_parentheses PRIVATE project_options)
+    if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(test_remove_outer_parentheses PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME remove-outer-parentheses COMMAND test_remove_outer_parentheses)
+
     add_test(NAME legacy-driver COMMAND LeetCode)
     set_tests_properties(legacy-driver PROPERTIES PASS_REGULAR_EXPRESSION "ret:76")
     get_property(all_tests DIRECTORY PROPERTY TESTS)
